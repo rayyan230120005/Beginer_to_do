@@ -1,0 +1,175 @@
+/* ---------- Root variables ---------- */
+:root {
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --muted: #64748b;
+  --accent: #0f172a;
+  --border: #e2e8f0;
+  --light: #f1f5f9;
+}
+
+/* ----------- Basic Reset ----------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: linear-gradient(180deg, var(--bg), #fff);
+  padding: 28px;
+  color: var(--accent);
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(2, 6, 23, 0.06);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--light);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.chip.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* ---------- Form Grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 150px 110px 90px;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.btn {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* ---------- Todo List ---------- */
+.todos {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: white;
+}
+
+.todo-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.todo-title {
+  font-size: 15px;
+}
+
+.todo-title.completed {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.todo-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.small {
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--light);
+  transition: 0.2s;
+}
+
+.small:hover {
+  background: var(--border);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+}

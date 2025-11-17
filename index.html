@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO DO LIST</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="wrap">
+        <section class="card" aria-labelledby="app-title">
+         <header class="card-head">
+            <div>
+                <h1 id="app-title">TO-DO LIST</h1>
+                <p class="lead">Add tasks, seta a due date and priority</p>
+            </div>
+            <nav class="filters" role="tablist" aria-label="Filters">
+                <button class="chip active" data-filter="all" role="tab">ALL</button>
+                <button class="chip" data-filter="active" role="tab">ACTIVE</button>
+                <button class="chip" data-filter="completed" role="tab">COMPLETED</button>
+            </nav>
+         </header>
+         <form id="todo-form" class="grid" autocomplete="off">
+           <label class="sr-only" for="todo-text">Task</label>
+           <input id="todo-text" type="text" placeholder="Do it!" required/>
+           <label class="sr-only" for="todo-priority">Priority</label>
+           <select id="todo-priority" aria label="Priority">
+            <option value="medium">Medium</option>
+            <option value="high">high</option>
+            <option value="low">low</option>
+           </select>
+           <button id="add-btn" class="btn" type="submit">Add</button>
+         </form>
+         <ul id="todos" class="todos" aria-live="polite"></ul>
+         <footer class="row">
+            <div id="counts">0 items left</div>
+            <div class="actions">
+                <button id="clear-completed" class="small ghost " type="button">Clear completed</button>
+                 <button id="reset" class="small ghost" type="button">reset</button>
+            </div>
+         </footer>
+        </section>
+    </main>
+    <noscript>
+        <p style="text-align:center;color:aqua">This app requires Javascript</p>
+    </noscript>
+    <script src="app.js" defer></script>
+</body>
+</html>
